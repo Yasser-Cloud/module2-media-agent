@@ -115,6 +115,7 @@ what the brief names, and a false PASS is how a bad keyframe reaches the expensi
 | `run_agent_test.py` | local Q1/Q2/Q6 control-flow run with placeholder images (no GPU) |
 | `run_judge_test.py` | local Q4/Q5 judge run on the real fixtures |
 | `run_q5.py` | the 15-call Q5 consistency run |
+| `probe_llm.py` | text/vision/tool probe for any OpenAI-compatible model; never prints the key |
 | `judge-fixtures/` | the three labelled images and the replay clip from the course |
 | `results/` | raw JSON from the local runs (answers, verdicts, tokens) |
 

@@ -156,8 +156,16 @@ with urllib.request.urlopen(req) as response:
 
 ## Probe script
 
-The full probe used here also checks vision and tools. It lives outside the
-repository (it reads `.env` and never prints the key). The logic is:
+The runnable version is [`probe_llm.py`](../probe_llm.py). It reads `.env`, never
+prints the key, and checks text, vision, and tools in one run:
+
+```bash
+python probe_llm.py --list
+python probe_llm.py z-ai/glm-5.3-flash-free
+python probe_llm.py deepseek/deepseek-v4.1-flash-1017-free
+```
+
+The logic is:
 
 ```text
 1. GET /models, filter ids containing "glm" or "free".
