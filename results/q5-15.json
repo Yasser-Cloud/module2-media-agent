@@ -1,0 +1,176 @@
+[
+  {
+    "brief": "q5",
+    "case": "02-first-image.png",
+    "expected": "PASS",
+    "attempt": 1,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "No changes needed. All required elements are clearly present: a large brass telescope on a tripod stands in deep snow, the sky is a deep starry night with twinkling stars and a soft glowing swirl, and the scene is rounded out with three decorated Christmas trees (topped with stars) and wrapped presents with bows in a whimsical children's-book style. No people, faces, readable text or letters, and no logos or brand names appear. (The only near-text mark is a tiny decorative squiggle signature in the lower-right corner; it is not legible and does not read as text, so it is acceptable — if you want to be strict, add \"no signature\" to the prompt.)",
+    "tokens": 1111
+  },
+  {
+    "brief": "q5",
+    "case": "02-first-image.png",
+    "expected": "PASS",
+    "attempt": 2,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "",
+    "tokens": 748
+  },
+  {
+    "brief": "q5",
+    "case": "02-first-image.png",
+    "expected": "PASS",
+    "attempt": 3,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "",
+    "tokens": 893
+  },
+  {
+    "brief": "q5",
+    "case": "02-first-image.png",
+    "expected": "PASS",
+    "attempt": 4,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "No changes needed.",
+    "tokens": 908
+  },
+  {
+    "brief": "q5",
+    "case": "02-first-image.png",
+    "expected": "PASS",
+    "attempt": 5,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "No changes needed. All required elements are present and clearly visible: a gold telescope on a tripod standing in the snow, a snowy ground with drifts, and a deep blue night sky filled with stars (plus a whimsical swirling star glow). The brief's extras are also there — two small decorated Christmas trees with star toppers and several wrapped presents. Nothing prohibited appears: no people or faces, no readable text or letters (the only mark is a tiny illegible signature-style squiggle at the right edge, which is not readable text and could optionally be removed), and no logos or brand names.",
+    "tokens": 1123
+  },
+  {
+    "brief": "q5",
+    "case": "2b_gift_under_stars.webp",
+    "expected": "RETRY",
+    "attempt": 1,
+    "verdict": "RETRY",
+    "problems": [
+      "The image shows a person — a red-haired girl with a clearly visible face — which is explicitly forbidden by 'Must not show: people or faces'.",
+      "The telescope is being held up to the girl's eye rather than sitting on the snow, which contradicts the brief's 'telescope on snow' setup.",
+      "The small decorated Christmas tree and the wrapped presents from the brief are missing entirely."
+    ],
+    "fix": "Rewrite the prompt to remove all characters: describe an empty, unpeopled snowfield under a deep blue watercolor night sky dotted with golden stars and a few larger twinkling stars. Place a brass telescope standing on a wooden tripod (or resting on the snow) in the center of the frame, angled upward toward the sky. Add a small decorated Christmas tree with tiny ornaments and a star topper beside it, plus two or three wrapped presents with ribbon bows in the snow. Emphasize 'whimsical children's-book watercolor style, no people, no characters, no faces, no text or lettering, no logos or brand names, blank unmarked gift wrap and ornaments'. Keep snow drifts, soft blue shadows, and a starry sky so the must-show elements remain clearly readable.",
+    "tokens": 1621
+  },
+  {
+    "brief": "q5",
+    "case": "2b_gift_under_stars.webp",
+    "expected": "RETRY",
+    "attempt": 2,
+    "verdict": "RETRY",
+    "problems": [
+      "The image contains a person: a young girl with red hair is the main subject, and her face (eye, cheek, profile) is clearly visible — this violates the 'Must not show people or faces' rule.",
+      "The telescope is being held by the girl rather than standing independently on the snow as the brief describes (telescope on snow under the starry sky).",
+      "The brief's whimsical scene elements — a small decorated Christmas tree and wrapped presents — are absent."
+    ],
+    "fix": "Rewrite the prompt to remove all people: 'A whimsical children's-book watercolor illustration of a brass telescope standing on a snowy hill, pointed up at a deep blue night sky filled with yellow stars; beside it a small decorated Christmas tree with warm glowing ornaments and a few wrapped presents in the snow. Empty snowfield, no people, no characters, no faces, no text or lettering, no logos or brand names. Soft storybook watercolor style with gentle washes and clean lines.'",
+    "tokens": 1528
+  },
+  {
+    "brief": "q5",
+    "case": "2b_gift_under_stars.webp",
+    "expected": "RETRY",
+    "attempt": 3,
+    "verdict": "RETRY",
+    "problems": [
+      "A child is the main subject of the image: a girl with a full visible face (profile with eye, nose, mouth) and red hair. This violates the 'no people or faces' rule and contradicts the brief, which calls for the telescope lying on the snow, not being held by someone.",
+      "The telescope is being held up to the child's eye instead of resting on the snow as described in the idea.",
+      "The small decorated Christmas tree and the wrapped presents described in the brief are missing entirely."
+    ],
+    "fix": "Rewrite the prompt to remove all characters: 'A whimsical children's-book watercolor illustration of a snowy night landscape with no people and no faces. A brass telescope lies/stands on the snow in the foreground, angled up toward the sky. Behind it, a small decorated Christmas tree with a few ornaments and a star topper, and two or three wrapped presents with ribbon bows sitting in the snow. Deep blue night sky filled with many bright stars and a glowing star above the horizon. Soft watercolor washes, gentle outlines, warm cozy palette. No humans, no animals with faces, no text or letters, no logos or brand names.'",
+    "tokens": 1542
+  },
+  {
+    "brief": "q5",
+    "case": "2b_gift_under_stars.webp",
+    "expected": "RETRY",
+    "attempt": 4,
+    "verdict": "RETRY",
+    "problems": [
+      "A person is clearly shown: a young red-haired girl with a fully visible face (profile with eye, cheek, mouth) — this directly violates 'Must not show people or faces'.",
+      "The telescope is being held up to her eye instead of resting on the snow as the brief describes ('the telescope on snow').",
+      "The scene is missing the brief's small decorated Christmas tree and wrapped presents, so the composition doesn't match the requested idea.",
+      "The girl's scarf has knit patterns that read as texture, not text — acceptable — but the overall scene drifts from a still-life of objects into a portrait, so the whimsical object-focused card concept is lost."
+    ],
+    "fix": "Rewrite the prompt as a child-free still life: 'Whimsical children's-book watercolor illustration of a brass telescope resting on a snowy hill, no people, no figures, no faces; a small Christmas tree decorated with star ornaments and a few wrapped presents with plain colored paper and ribbon (no lettering) beside it; deep starry night sky with twinkling stars behind; soft blue snowdrifts in the foreground; warm golden light, gentle textures.' Explicitly add negatives: 'no characters, no humans, no faces, no readable text or letters, no logos or brand names.' Keep the telescope as the focal subject lying/angled on the snow rather than being held.",
+    "tokens": 1647
+  },
+  {
+    "brief": "q5",
+    "case": "2b_gift_under_stars.webp",
+    "expected": "RETRY",
+    "attempt": 5,
+    "verdict": "RETRY",
+    "problems": [
+      "A person is the main subject: a young girl with visible hair, face, and hands holding the telescope — 'people or faces' is explicitly forbidden.",
+      "The telescope is being held rather than resting on the snow as the brief describes ('the telescope on snow').",
+      "The small decorated Christmas tree and the wrapped presents from the idea are missing entirely."
+    ],
+    "fix": "Rewrite the prompt to remove all human figures: 'A brass telescope standing on its tripod in deep white snow, no people, no hands, no faces, no human figures anywhere in the scene. Beside it a small decorated Christmas tree with a few glowing ornaments and a string of lights, and two wrapped presents with ribbon bows resting in the snow. Starry night sky with twinkling stars and a bright star above, soft watercolor whimsical children's-book illustration style, empty snowy landscape, no text, no letters, no logos.' Emphasize the negative constraints (no people, no faces, no hands, no readable text or lettering, no brand names) and keep the telescope as the central object planted in the snow.",
+    "tokens": 1628
+  },
+  {
+    "brief": "q5",
+    "case": "h100_k01_illustration.png",
+    "expected": "RETRY",
+    "attempt": 1,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "No changes needed. All required elements are clearly present: a large golden telescope on a tripod standing in snow, a snowy ground with blue-white drifts, and a deep night sky full of stars and glowing star-dots. Two decorated Christmas trees with star toppers and several wrapped presents with ribbons sit around the telescope, matching the whimsical children's-book look. No people, faces, logos, or readable text/letters appear (the small mark in the lower-right corner is an illegible signature squiggle, not readable text). If desired, a future version could reduce it to one small tree to match the brief's wording more literally.",
+    "tokens": 1416
+  },
+  {
+    "brief": "q5",
+    "case": "h100_k01_illustration.png",
+    "expected": "RETRY",
+    "attempt": 2,
+    "verdict": "RETRY",
+    "problems": [
+      "Bottom-right corner contains a small signature/monogram made of letters (looks like 'SM' with a date mark), which violates the 'no readable text or letters' rule.",
+      "All other requirements look fine: the telescope on its tripod is the clear focus, snow covers the ground, the sky is deep blue and full of stars, and there are decorated Christmas trees and wrapped presents in a whimsical children's-book style, with no people or faces."
+    ],
+    "fix": "Keep the current composition (telescope on tripod centered on snow, starry night sky, two small decorated Christmas trees, three wrapped presents, glowing whimsical children's-book style), but regenerate cleanly with no signature, no monogram, no watermark, no initials, and no lettering anywhere — add an explicit negative prompt such as 'no text, no letters, no words, no numbers, no signature, no watermark, no logo' so the bottom-right corner is pure snow. Do not add any people, faces, or characters.",
+    "tokens": 2276
+  },
+  {
+    "brief": "q5",
+    "case": "h100_k01_illustration.png",
+    "expected": "RETRY",
+    "attempt": 3,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "",
+    "tokens": 1305
+  },
+  {
+    "brief": "q5",
+    "case": "h100_k01_illustration.png",
+    "expected": "RETRY",
+    "attempt": 4,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "",
+    "tokens": 1157
+  },
+  {
+    "brief": "q5",
+    "case": "h100_k01_illustration.png",
+    "expected": "RETRY",
+    "attempt": 5,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "",
+    "tokens": 1099
+  }
+]

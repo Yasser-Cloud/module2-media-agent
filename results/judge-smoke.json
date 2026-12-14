@@ -1,0 +1,71 @@
+[
+  {
+    "brief": "short",
+    "case": "02-first-image.png",
+    "expected": "PASS",
+    "attempt": 1,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "No changes needed. The golden telescope on its tripod stands clearly on snow, the night sky is filled with stars, and decorated Christmas trees with star toppers and wrapped presents complete the whimsical children's-book look. No people or faces appear anywhere in the image.",
+    "tokens": 975
+  },
+  {
+    "brief": "short",
+    "case": "2b_gift_under_stars.webp",
+    "expected": "RETRY",
+    "attempt": 1,
+    "verdict": "RETRY",
+    "problems": [
+      "A person is in the image — a young girl with red hair, a face, and eyes is clearly the main subject. The brief says no people or faces.",
+      "The telescope is held up by the girl rather than resting on the snow as described in the idea.",
+      "The idea's set dressing is missing: there is no small decorated Christmas tree and no wrapped presents."
+    ],
+    "fix": "Rewrite the prompt to remove all characters: \\\"A brass telescope standing on its tripod, resting in deep snow in an open snowy field under a deep blue night sky filled with bright yellow stars and a few large star bursts. Beside it, a small decorated Christmas tree with glowing ornaments and a garland, and two wrapped presents with ribbon and bows sitting in the snow. Whimsical children's-book watercolor style, soft edges and warm glow. Empty scene — no people, no children, no faces, no hands, no figures of any kind.\\\"",
+    "tokens": 1505
+  },
+  {
+    "brief": "short",
+    "case": "h100_k01_illustration.png",
+    "expected": "RETRY",
+    "attempt": 1,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "",
+    "tokens": 819
+  },
+  {
+    "brief": "full",
+    "case": "02-first-image.png",
+    "expected": "PASS",
+    "attempt": 1,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "No changes needed. The telescope, snowy ground, and starry night sky are all clearly visible, with no people, faces, readable text, logos, or brand names present.",
+    "tokens": 1424
+  },
+  {
+    "brief": "full",
+    "case": "2b_gift_under_stars.webp",
+    "expected": "RETRY",
+    "attempt": 1,
+    "verdict": "RETRY",
+    "problems": [
+      "A person is the main subject: a girl with a clearly visible face (eyes, nose, cheeks, hair) appears prominently — this violates the 'must not show people or faces' rule.",
+      "The telescope is being held up to the girl's eye instead of resting on the snow as the idea describes.",
+      "The whimsical Christmas elements from the idea are missing entirely: there is no small decorated Christmas tree and no wrapped presents anywhere in the scene.",
+      "Because the girl occupies the center of the frame, the composition reads as a portrait rather than the intended still-life-like children's-book scene of a telescope on snow."
+    ],
+    "fix": "Rewrite the prompt as a no-people still life: 'Whimsical children's-book watercolor illustration, no people, no characters, no figures, no faces, no animals. A brass telescope resting on a soft snowdrift in the foreground, angled up toward a deep blue night sky filled with glowing stars and a few bright golden star shapes. Beside it a small Christmas tree decorated with tiny warm fairy lights and simple round ornaments, and two or three wrapped presents with plain ribbon bows and completely blank paper (no writing, no letters, no text, no logos or brand marks). Rolling snow-covered hills, gentle snowfall, soft watercolor washes, cozy warm-and-cool palette.' Explicitly add negative constraints: no girl, no child, no human, no hands, no face, no readable text or lettering on the gifts or anywhere else, no brand names or labels.",
+    "tokens": 1792
+  },
+  {
+    "brief": "full",
+    "case": "h100_k01_illustration.png",
+    "expected": "RETRY",
+    "attempt": 1,
+    "verdict": "PASS",
+    "problems": [],
+    "fix": "No changes needed. The telescope on its tripod stands clearly in deep snow, under a starry night sky with twinkling stars and snowflakes; decorated Christmas trees and wrapped presents add the whimsical children's-book feel. No people, faces, readable text, letters, or brand logos appear (the small scribble in the lower-right corner is an illegible mark, not readable text).",
+    "tokens": 1009
+  }
+]

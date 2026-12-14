@@ -1,0 +1,95 @@
+{
+  "Q1": {
+    "tool_calls": 3,
+    "calls": [
+      [
+        "start_endpoint",
+        "{\"model\": \"sana\"}"
+      ],
+      [
+        "generate_image",
+        "{\"prompt\": \"Whimsical children's-book illustration for a birthday card: a shiny red bicycle standing on a bright green lawn on a sunny morning, a big cheerful bow tied to the handlebars, colorful balloons tied to a wooden fence behind the bicycle, soft warm morning sunlight, gentle painterly textures, storybook style, no people, no faces, no text, no logos\"}"
+      ],
+      [
+        "stop_endpoint",
+        "{\"model\": \"sana\"}"
+      ]
+    ],
+    "output": "Keyframe saved at:\n\n`C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\endpoint-1797284123911.png`\n\nThe Sana endpoint has been stopped, so no further GPU time is being billed."
+  },
+  "Q2": {
+    "tool_calls": 2,
+    "calls": [
+      [
+        "generate_keyframe_options",
+        "{\"prompts\": [\"A shiny red child's bicycle standing on a bright green lawn on a sunny morning, a big glossy red-and-gold bow tied to the handlebars, colorful balloons tied to a wooden fence behind it, soft morning sunlight and long gentle shadows, whimsical children's-book illustration with painted gouache textures, no people, no faces, no text, no logos\", \"Close-up three-quarter view of a red bicycle parked on a sunlit green lawn, an oversized satin bow wrapped around the handlebars with trailing ribbons, a pastel cluster of balloons bobbing on a white picket fence in the background, warm golden morning light, whimsical storybook illustration style with soft watercolor washes, no people, no faces, no text, no logos\", \"Whimsical children's picture-book scene: a cherry-red bicycle with a huge floppy bow on its handlebars resting on a dew-covered green lawn, balloons in bright colors tied to a rustic garden fence behind it, gentle morning sun and fluffy clouds, hand-painted gouache look with visible brush texture and soft pastel palette, no people, no faces, no text, no logos\", \"Wide storybook spread of a red bicycle on a tidy green lawn in the early morning sun, a giant celebration bow in red ribbon exploding on the handlebars, a row of round balloons tugging at a fence behind it, dew sparkles on grass, whimsical children's-book style with chunky shapes and cheerful colors, no people, no faces, no text, no logos\", \"Side view of a little red bicycle with training wheels on a rolling green lawn on a sunny morning, a big loopy bow tied to the handlebars with curling ribbons catching the light, balloons on strings tied to a wooden fence in the background, dreamy whimsical children's-book illustration with soft grain and warm golden-hour glow, no people, no faces, no text, no logos\", \"Charming storybook illustration of a red bicycle presented like a gift on a green lawn, a giant red bow with long tails draped over the handlebars, bright balloons tied to a lattice fence behind it, sunny morning sky with soft clouds and butterflies, whimsical painted children's-book style with pastel color palette and gentle outlines, no people, no faces, no text, no logos\"]}"
+      ],
+      [
+        "generate_keyframe_options",
+        "{\"prompts\": [\"A shiny red child's bicycle standing on a bright green lawn on a sunny morning, a big glossy red-and-gold bow tied to the handlebars with trailing ribbons, colorful balloons tied to a wooden fence behind it, soft morning sunlight and long gentle shadows, whimsical children's-book illustration with painted gouache textures, no people, no faces, no text, no logos\", \"Close-up three-quarter view of a red bicycle parked on a sunlit green lawn, an oversized satin bow wrapped around the handlebars, a pastel cluster of balloons bobbing on a white picket fence behind it, warm golden morning light, whimsical storybook illustration style with soft watercolor washes, no people, no faces, no text, no logos\", \"Whimsical children's picture-book scene: a cherry-red bicycle with a huge floppy bow on its handlebars resting on a dew-covered green lawn, balloons in bright colors tied to a rustic garden fence behind it, gentle morning sun and fluffy clouds, hand-painted gouache look with visible brush texture and a soft pastel palette, no people, no faces, no text, no logos\", \"Charming storybook illustration of a red bicycle presented like a gift on a green lawn, a giant red bow with long curling tails draped over the handlebars, bright balloons on strings tied to a lattice fence behind it, sunny morning sky with soft clouds and butterflies, whimsical painted children's-book style with pastel colors and gentle outlines, no people, no faces, no text, no logos\"]}"
+      ]
+    ],
+    "images": 4,
+    "paths": [
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149170.png",
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149197.png",
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149215.png",
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149237.png"
+    ],
+    "job_seconds": 210.0,
+    "cost_per_image": 0.0301875,
+    "elapsed": 24.39000000001397,
+    "output": [
+      "Note: the generator accepts a maximum of 4 prompts per call, so 4 of the 6 planned keyframe options were rendered (I did not re-run the job, to avoid spawning a second paid GPU run). Paths returned:",
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149170.png",
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149197.png",
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149215.png",
+      "C:\\Users\\Administrator\\Desktop\\dlt\\IBM\\production-ai-agents-for-media-generation\\module2\\out\\fake\\job0-1797284149237.png"
+    ]
+  },
+  "Q6": {
+    "tool_calls": 4,
+    "calls": [
+      [
+        "generate_keyframe_options_replay",
+        "{\"prompts\": [\"Whimsical children's-book illustration: a brass telescope on a wooden tripod standing in deep snow, pointed up at a starry night sky with a bright crescent moon, a small decorated Christmas tree with warm glowing lights and a few wrapped presents beside it, soft watercolor textures, no people, no text.\", \"Storybook painting of a snowy moonlit clearing: a red telescope on snow in the foreground, tall pine trees behind, a tiny Christmas tree hung with ornaments and a star on top, three wrapped gift boxes with ribbon, star-filled indigo night sky, cozy warm glow, hand-painted illustration, no people, no text.\", \"Children's picture-book scene at night: Emma's telescope half-buried in soft snowdrifts, aimed at a sky crowded with twinkling stars and a thin aurora glow, a little decorated Christmas tree with candles-style lights and presents in the snow, pastel palette, gouache illustration, no characters, no lettering.\", \"Dreamy whimsical illustration, wide snowy hill under a deep blue starry night, a silver telescope on a tripod in the snow, small festive fir tree with glowing ornaments, wrapped presents with bows at its base, falling snowflakes, warm lamp-like glow, classic storybook watercolor, no people, no words.\"]}"
+      ],
+      [
+        "review_image",
+        "{\"image\": \"2b_gift_under_stars.webp\"}"
+      ],
+      [
+        "review_image",
+        "{\"image\": \"h100_k01_illustration.png\"}"
+      ],
+      [
+        "generate_keyframe_options_replay",
+        "{\"prompts\": [\"A brass telescope standing on a wooden tripod, resting in deep snow on a snowy hillside, aimed up at the sky, empty scene with NO people, NO children, NO silhouettes, NO hands, NO faces. Alongside it, one small Christmas tree decorated with tiny baubles and a glowing star topper, and two or three wrapped presents with ribbon bows half-buried in the snow. Deep blue starry night sky filled with twinkling white and gold stars, soft watercolor children's-book illustration style, no readable text or lettering on the presents or anywhere else, no logos, brand names, signature, initials or watermarks, clean plain snow in all corners and edges.\", \"Whimsical children's-book gouache illustration: a golden-yellow telescope on a tripod standing in fresh snow, deep blue night sky filled with twinkling stars and soft glowing bokeh lights, ONE small decorated Christmas tree with a star on top and a couple of wrapped presents with ribbons on the snow, thick painterly texture. Unpopulated landscape with no people, no faces, no hands, no silhouettes. No signature, no initials, no watermark, no logo, no text or lettering anywhere; clean plain snow in all corners and edges.\", \"Soft watercolor storybook scene: a telescope on snow under a star-filled indigo sky, one modest small fir tree with warm twinkling lights and a few wrapped gifts at its base, gently falling snowflakes, pastel palette. Absolutely no people or figures, no faces, no hands. Nothing written anywhere: presents have plain ribbons with no words, sky and snow edges clear of any signature, watermark, initials or logo.\", \"Children's picture-book panorama, wide snowy hill under a deep starry night sky, a silver telescope on a tripod planted in the snowdrifts, a single small Christmas tree glowing with ornaments and one star topper, two wrapped presents with plain bows. Empty peaceful landscape, no people, no faces, no hands, no silhouettes. No text, no letters, no logos, no brand names, no signature, no watermark; all four corners clean snow and clean sky.\"]}"
+      ]
+    ],
+    "reviews": {
+      "2b_gift_under_stars.webp": {
+        "verdict": "RETRY",
+        "problems": [
+          "A person (a girl with visible face) is the main subject — 'Must not show: people or faces' is violated.",
+          "The telescope is being held up to her eye rather than resting on the snow as the brief describes.",
+          "The small decorated Christmas tree is missing entirely.",
+          "The wrapped presents are missing entirely.",
+          "Because the girl occupies the center of the frame, there is no clear focal object on the snowy ground, so the intended 'telescope on snow' composition is lost."
+        ],
+        "fix": "Rewrite the prompt to describe an empty scene with NO people, children, silhouettes, hands, or faces: 'A brass telescope standing on a tripod, resting in deep snow on a snowy hillside, aimed up at the sky. Alongside it, a small Christmas tree decorated with tiny baubles and a glowing star topper, and two or three wrapped presents with ribbon bows half-buried in the snow. Deep blue starry night sky filled with twinkling white and gold stars, soft watercolor children's-book illustration style.' Add negative constraints: no people, no faces, no hands, no readable text or lettering on the presents or anywhere else, no logos, brand names, signatures or watermarks. Keep the whimsical watercolor look and the crisp snow and starry sky."
+      },
+      "h100_k01_illustration.png": {
+        "verdict": "RETRY",
+        "problems": [
+          "There is a small handwritten-looking mark/initials (signature-like squiggle) in the bottom-right corner of the image, on the snow — this violates the 'no signatures or watermarks' rule.",
+          "Minor: the brief calls for a single small decorated Christmas tree; the image shows two large trees, which shifts the composition away from the intended whimsical, spare children's-book feel (not a hard violation, but worth correcting)."
+        ],
+        "fix": "Rewrite the prompt to explicitly exclude any artist marks: add 'no signature, no initials, no watermark, no logo, no text or lettering anywhere, clean plain snow in all corners and edges.' Keep everything that is working: 'a golden-yellow telescope on a tripod standing in fresh snow, a deep blue night sky filled with twinkling stars and soft glowing bokeh lights, one small decorated Christmas tree with a star on top, a few wrapped presents with ribbons on the snow, whimsical children's-book illustration style, thick painterly gouache texture.' Reduce to one modest tree to match the brief, and request the scene be framed so no corner carries stray marks."
+      }
+    },
+    "review_count": 2,
+    "clips": null,
+    "output": "I have to stop here — no video was made.\n\n**The card clip: none created.**\n\n**What happened:**\n\nI wrote four prompts for the keyframe (the telescope on snow under a starry sky, a small decorated tree, wrapped presents, whimsical children's-book style, all the \"must not show\" rules baked in) and generated a first batch. Two options came back:\n\n- **`2b_gift_under_stars.webp` — RETRY.** A girl with a visible face was the main subject, holding the telescope to her eye. That breaks the \"no people or faces\" rule, and it also lost the brief: no tree, no presents, and no telescope resting on the snow.\n- **`h100_k01_illustration.png` — RETRY.** Nothing in it breaks a hard rule, but there was a signature-like squiggle in the bottom-right corner — a \"no signatures or watermarks\" violation — plus two large trees instead of one modest tree.\n\nI rewrote the prompts incorporating both reviews' fixes: an explicitly empty landscape with no people, children, silhouettes, hands or faces; plain snow in all corners and edges with no signature, initials, watermark, logo or lettering; and a single small decorated tree. But when I tried to generate that corrected batch, the tool refused: **no keyframe batches left**. The card only allows one round of retries.\n\nSo no keyframe ever reached PASS, and since I can't make a clip without a passing keyframe, there is no video to name. Nothing was reviewed as a finished clip either, so there's nothing to judge there.\n\n**To get Emma's card made, the brief needs to be re-run with the spare, unpopulated prompts** — the corrected versions above are exactly what should be used, since both failures were prompt-caused and fixable. If you can reset or increase the keyframe batch limit, the same request should succeed on the next attempt."
+  }
+}

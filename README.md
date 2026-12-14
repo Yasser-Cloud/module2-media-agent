@@ -1,0 +1,133 @@
+# Homework 2 — Media Agent
+
+**Production AI Agents for Generative Media (2026 cohort), Module 2.**
+
+An agent gets a GPU as a typed tool: it loads an image model, makes a keyframe, and stops
+the GPU. A second flow makes several keyframe options in one Job-like batch. Then a separate
+judge reviews every keyframe against a brief, and code — not the prompt — decides whether a
+keyframe may become a video.
+
+The course runs this on Nebius Serverless Endpoints and Jobs. This account never received the
+Nebius GPU promo, so the same control flow and the same typed tools run on **Kaggle's free T4**.
+The model, size and seed are unchanged: **Sana 1600M fp16, 832×480, seed 7, 20 steps**.
+
+## Answers
+
+| Question | This run | Answer |
+| --- | --- | --- |
+| Q1. Tool calls with an Endpoint | 3 tool calls (`start_endpoint`, `generate_image`, `stop_endpoint`) | **3** |
+| Q2. Images from a Job | first call with 6 prompts refused; retry with 4 prompts made 4 images | **4** |
+| Q3. Cost per image with a Job | 210 s at $2.07/h ÷ 4 images = **$0.0302** | **$0.03** |
+| Q4. Judging with a shorter brief | 2 of 3 images got `PASS` | **2** |
+| Q5. Judge consistency | 11/15 matches; the closest option is **12** | **12** |
+| Q6. Reviews with one batch | 2 reviews; no second batch and no video | **2** |
+
+Q5 detail: `02-first-image.png` passed 5/5, `2b_gift_under_stars.webp` failed 5/5, and
+`h100_k01_illustration.png` was called `RETRY` once and `PASS` four times (the corner
+signature was called an "illegible mark"). 11/15 is closest to 12.
+
+Q3 detail: the homework defines the cost with the course's spot H100 price, so the answer uses
+$2.07/hour and the reference 210 s Job. Kaggle's T4 is free; the notebook also reports its own
+wall clock.
+
+## Course → Kaggle mapping
+
+| Course (2.3 / 2.4) | This repository |
+| --- | --- |
+| `start_endpoint` creates a Sana Endpoint | loads the Sana 1600M pipeline on the T4 |
+| `generate_image` calls the Endpoint | runs one Sana generation and saves it |
+| `stop_endpoint` stops the Endpoint | drops the pipeline and empties the CUDA cache |
+| `generate_keyframe_options` starts a spot H100 Job | one Sana load, N images, one wall-clock measurement |
+| `image_judge` + `Card` replay | unchanged, on the real course fixtures |
+
+The agent, judge, `Review` type, `Card` dataclass, `gate` and replay batches are the code from
+lessons 2.3 and 2.4. Only the GPU layer changed.
+
+## What the judge caught and missed
+
+The judge is a separate PydanticAI agent with a typed `Review` output (`PASS` / `RETRY`,
+problems, fix). On the three course fixtures:
+
+- It caught the person in `2b_gift_under_stars.webp` **5/5**.
+- It caught the corner signature in `h100_k01_illustration.png` only **1/5**; it usually called
+  the scribble "illegible" and passed the image. The brief says "no readable text or letters",
+  and the model read that narrowly.
+
+For the Q6 replay, the brief now says explicitly that signatures and watermarks count as
+text-like marks. That makes the replay follow the lesson: two `RETRY` reviews, no second batch,
+no video. The Q4/Q5 runs keep the unmodified brief.
+
+This is exactly the lesson's point: a judge only checks what the brief names. A missed
+signature is a false acceptance, and the next step (a video) would have wasted a GPU.
+
+## Learning in Public — The Joy Bird
+
+The agent also ran on **The Joy Bird**, the character from Homework 1: a small olive-green
+bulbul with a cream chest, a coral beak and a brown leather satchel, on a blossoming spring
+branch in warm gouache. The brief forbids people, faces, text, logos, watermarks and
+signatures. Four options were generated, reviewed, and retried once if none passed. The
+accepted keyframe and the judge's notes are in the Kaggle notebook outputs.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `media_agent_kaggle.ipynb` | the full run: Q1–Q6 + Learning in Public, with Sana on a Kaggle T4 |
+| `media_agent_kaggle.py` | the same notebook in percent format (source of truth) |
+| `agent_utils.py` | provider-agnostic OpenAI-compatible model factory, `NamedCallback`, gallery |
+| `run_agent_test.py` | local Q1/Q2/Q6 control-flow run with placeholder images (no GPU) |
+| `run_judge_test.py` | local Q4/Q5 judge run on the real fixtures |
+| `run_q5.py` | the 15-call Q5 consistency run |
+| `judge-fixtures/` | the three labelled images and the replay clip from the course |
+| `results/` | raw JSON from the local runs (answers, verdicts, tokens) |
+
+## Reproduce
+
+### Kaggle (the real GPU run)
+
+1. Open `media_agent_kaggle.ipynb` on Kaggle with a **T4 GPU** and Internet enabled.
+2. Add `LLM_API_KEY` (and optionally `LLM_BASE_URL`, `AGENT_MODEL`, `JUDGE_MODEL`) as a
+   Kaggle Secret, or attach a private dataset with an `env` file.
+3. Run all cells. The notebook writes `out/results.json`, `answers.md` and a zip of the images.
+
+### Local (no GPU)
+
+```bash
+python -m venv .venv
+.venv/Scripts/pip install -r requirements.txt   # Windows
+# .venv/bin/pip install -r requirements.txt     # Linux/macOS
+```
+
+Create `.env` (never commit it):
+
+```text
+TOKENROUTER_API_KEY=...
+TOKENROUTER_BASE_URL=https://api.tokenrouter.com/v1
+AGENT_MODEL=deepseek/deepseek-v4.1-flash-1017-free
+JUDGE_MODEL=deepseek/deepseek-v4.1-flash-1017-free
+```
+
+Then:
+
+```bash
+python run_agent_test.py   # Q1, Q2, Q6 with placeholder images
+python run_judge_test.py   # Q4 and one Q5 round on the real fixtures
+python run_q5.py           # Q5: 15 judge calls
+```
+
+The GPU tools in `run_agent_test.py` return placeholder images. The judge, the `Review`
+validation, the `Card` replay and the gate are the real code.
+
+## Notes
+
+- The LLM is the free `deepseek/deepseek-v4.1-flash-1017-free` model on TokenRouter's
+  OpenAI-compatible endpoint. It supports vision and tool calls at $0.00 balance. The course's
+  GLM-5.3 free route returned `insufficient_user_quota` for this account.
+- No credentials are in this repository. `.env` is gitignored; the Kaggle key lives in a
+  private Kaggle dataset or a Kaggle Secret.
+- The Nebius promo code never arrived; the support ticket is still open. This is a substitute
+  for the GPU layer, not for the lesson's control flow.
+
+## License
+
+MIT — see `LICENSE`.
