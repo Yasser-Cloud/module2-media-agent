@@ -11,6 +11,25 @@ The course runs this on Nebius Serverless Endpoints and Jobs. This account never
 Nebius GPU promo, so the same control flow and the same typed tools run on **Kaggle's free T4**.
 The model, size and seed are unchanged: **Sana 1600M fp16, 832×480, seed 7, 20 steps**.
 
+## The homework idea, verbatim
+
+Q1 and Q2 pass this exact string to the agents, as the homework asks (it replaces Emma's idea
+in the 2.3 notebook):
+
+```python
+IDEA = (
+    "Leo's birthday card. Leo, 9, wished for a red bicycle. Show the bicycle with a big bow "
+    "on its handlebars, on a green lawn on a sunny morning, with balloons tied to a fence "
+    "behind it, in a whimsical children's-book style. "
+    "No people, no faces, no text, no logos."
+)
+```
+
+The agent receives that text unchanged. The prompts printed in the `TOOL CALL` lines are the
+agent's own render prompts for the same idea — the 2.3 notebook asks it to write different
+prompts for one idea. Q4–Q6 stay on the 2.4 notebook's Emma brief and fixtures, because those
+questions say to go back to 2.4 and change only its "Must not show" line.
+
 ## Answers
 
 | Question | This run | Answer |
