@@ -47,8 +47,15 @@ The notebook reads them through `UserSecretsClient` and never prints the value.
 
 The notebook searches the whole `/kaggle/input` tree for a file named `env`
 (or `.env`) and applies it with `os.environ.setdefault`, so a Kaggle Secret wins
-if both exist. The recursive search covers both mount layouts that Kaggle has
-used: `/kaggle/input/<slug>/env` and `/kaggle/input/datasets/<owner>/<slug>/env`.
+if both exist. The recursive search covers every mount layout Kaggle has used.
+As of December 2026 the real path is:
+
+```text
+/kaggle/input/datasets/mahmoudyasser/media-agent-private/env
+```
+
+not `/kaggle/input/media-agent-private/env`, which is what the first version of
+the notebook assumed.
 
 ### Option C — local `.env` (non-Kaggle only)
 
@@ -207,6 +214,9 @@ run stopped at cell 3, before Sana was installed. Checks, in order:
 
 - Look for `no env file under /kaggle/input - files seen: [...]` in the log. The
   notebook now searches the whole tree recursively and lists what it saw.
+- A tiny CPU kernel attached to the same dataset prints the layout in seconds;
+  in December 2026 it showed `/kaggle/input/datasets/<owner>/<slug>/env`, so any
+  hard-coded `*/env` scan is wrong.
 - Re-attach the dataset in the web UI (**Add-ons → Datasets**) and save once.
   A push done only through the API can keep `dataset_sources` in the metadata
   while the runtime mount is stale.
@@ -218,7 +228,7 @@ run stopped at cell 3, before Sana was installed. Checks, in order:
 A healthy log looks like:
 
 ```text
-settings from: /kaggle/input/media-agent-private/env
+settings from: /kaggle/input/datasets/mahmoudyasser/media-agent-private/env
 LLM endpoint: https://api.tokenrouter.com/v1
 agent model: deepseek/deepseek-v4.1-flash-1017-free
 ```
