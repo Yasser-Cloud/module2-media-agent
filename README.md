@@ -52,7 +52,7 @@ The `docs/` folder explains the run from the inside:
 | --- | --- | --- |
 | Q1. Tool calls with an Endpoint | 3 tool calls (`start_endpoint`, `generate_image`, `stop_endpoint`) | **3** |
 | Q2. Images from a Job | first call with 6 prompts refused; retry with 4 prompts made 4 images | **4** |
-| Q3. Cost per image with a Job | 210 s at $2.07/h ÷ 4 images = **$0.0302** | **$0.03** |
+| Q3. Cost per image with a Job | reference 210 s → **$0.0302**; measured Kaggle Job 132.3 s → **$0.0190** | **$0.03** |
 | Q4. Judging with a shorter brief | 2 of 3 images got `PASS` | **2** |
 | Q5. Judge consistency | 11/15 matches; the closest option is **12** | **12** |
 | Q6. Reviews with one batch | 2 reviews; no second batch and no video | **2** |
@@ -62,8 +62,32 @@ Q5 detail: `02-first-image.png` passed 5/5, `2b_gift_under_stars.webp` failed 5/
 signature was called an "illegible mark"). 11/15 is closest to 12.
 
 Q3 detail: the homework defines the cost with the course's spot H100 price, so the answer uses
-$2.07/hour and the reference 210 s Job. Kaggle's T4 is free; the notebook also reports its own
-wall clock.
+$2.07/hour and the reference 210 s Job: `210 / 3600 * 2.07 / 4 = $0.0302`. The real Kaggle T4
+Job in this run took **132.3 s** and produced 4 images, so the measured number is **$0.0190**.
+Kaggle's T4 is free; the point of the question is the formula, and both values round to the
+closest option, **$0.03** (the options are 0.003, 0.03, 0.10, 0.30).
+
+## Measured Kaggle run (v3)
+
+Kernel version 3 completed on a free T4 on 15 December 2026: about **12.5 minutes** of
+execution after roughly six minutes in the GPU queue. The artifacts are committed in
+[`results/kaggle-v3/`](results/kaggle-v3/).
+
+| Measurement | Value |
+| --- | --- |
+| Q1 tool calls | 3 (`start_endpoint`, `generate_image`, `stop_endpoint`) |
+| Q2 images | 4 (6-prompt call refused, 4-prompt call accepted) |
+| Q2 Job wall clock | **132.3 s** for 4 images |
+| Q3 measured cost/image | **$0.0190**; reference arithmetic $0.0302 → option **$0.03** |
+| Q4 PASS | 2/3 on the short brief |
+| Q5 consistency | 11/15 → option **12** |
+| Q6 reviews | 2, `clips = None` |
+| Joy Bird | 4 options, 4 `PASS`, no second batch |
+| Judge model | `deepseek/deepseek-v4.1-flash-1017-free` |
+
+The version-3 log also records the env-mount bug from version 2 and the fix: Kaggle mounts
+a private dataset at `/kaggle/input/datasets/<owner>/<slug>/env`, not
+`/kaggle/input/<slug>/env`.
 
 ## Course → Kaggle mapping
 
@@ -100,8 +124,14 @@ signature is a false acceptance, and the next step (a video) would have wasted a
 The agent also ran on **The Joy Bird**, the character from Homework 1: a small olive-green
 bulbul with a cream chest, a coral beak and a brown leather satchel, on a blossoming spring
 branch in warm gouache. The brief forbids people, faces, text, logos, watermarks and
-signatures. Four options were generated, reviewed, and retried once if none passed. The
-accepted keyframe and the judge's notes are in the Kaggle notebook outputs.
+signatures. Four options were generated, reviewed, and retried once if none passed. In the
+committed v3 run the judge passed **4/4 on the first round**, so no second batch was needed.
+
+A visual check is less flattering: the brown leather satchel is unambiguous in only one of
+the four images; in the others the brown marking reads more like a wing patch. All four
+still got `PASS`. That is the Homework 1 finding repeating itself — the judge confirms that
+the brief names the satchel, not that the pixels contain it. `PASS` is a filter, not a
+guarantee.
 
 The judge also reviewed the spring illustration from Homework 1 (`assets/joybird-spring-illustration.png`).
 It passed **3/3**, but it noticed the little brown satchel was missing. The brief's "Must show"
@@ -121,6 +151,7 @@ what the brief names, and a false PASS is how a bad keyframe reaches the expensi
 | `probe_llm.py` | text/vision/tool probe for any OpenAI-compatible model; never prints the key |
 | `judge-fixtures/` | the three labelled images and the replay clip from the course |
 | `results/` | raw JSON from the local runs (answers, verdicts, tokens) |
+| `results/kaggle-v3/` | the completed T4 run: `results.json`, `answers.md`, generated images |
 
 ## Reproduce
 

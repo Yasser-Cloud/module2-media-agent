@@ -183,6 +183,12 @@ is warm within a batch.
 Download the zip from the notebook's **Output** tab. The repository's `results/`
 folder holds the local JSON, not the Kaggle zip.
 
+A completed run (kernel version 3, 15 December 2026) took **12.5 minutes** of
+execution after a ~6 minute queue. Its artifacts are committed in
+[`results/kaggle-v3/`](../results/kaggle-v3/): Q2 Job **132.3 s**, Q3
+**$0.0190** measured ($0.0302 with the course's 210 s reference), Q4 **2/3**,
+Q5 **11/15**, Q6 **2** reviews and no video, Joy Bird **4/4 PASS**.
+
 ---
 
 ## 8. Troubleshooting
@@ -311,5 +317,8 @@ question defines cost that way:
 cost_per_image = seconds / 3600 * 2.07 / number_of_images
 ```
 
-With a 210 s Job and four images: **$0.0302**, closest to **$0.03**. Report the T4
-wall clock separately if you want to be transparent about the substitute.
+With the course's 210 s reference Job and four images: **$0.0302**, closest to
+**$0.03**. In the completed v3 run the T4 Job measured **132.3 s**, so the
+measured number is `132.3 / 3600 * 2.07 / 4 = $0.0190`; the closest option is
+still **$0.03**. Report the T4 wall clock separately if you want to be
+transparent about the substitute.

@@ -92,7 +92,8 @@ It supports:
 - structured output through PydanticAI's `output_type`.
 
 That was enough for every question. The answers matched the expected control flow:
-Q1 = 3, Q2 = 4, Q3 = $0.0302, Q4 = 2, Q5 = 11/15 (closest 12), Q6 = 2.
+Q1 = 3, Q2 = 4, Q3 = $0.0302 reference ($0.0190 measured on the T4 Job),
+Q4 = 2, Q5 = 11/15 (closest 12), Q6 = 2.
 
 ---
 

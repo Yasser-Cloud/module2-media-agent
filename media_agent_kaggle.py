@@ -106,9 +106,28 @@ try:
 except Exception as exc:  # noqa: BLE001 - local run or no secrets
     print("Kaggle Secrets: not available", type(exc).__name__)
 
-# 2) A private dataset with an `env` file (no secret in the notebook source)
-for env_path in sorted(Path("/kaggle/input").glob("*/env")):
-    apply_env_file(env_path)
+# 2) A private dataset with an `env` file (no secret in the notebook source).
+#    Kaggle has more than one mount layout (`/kaggle/input/<slug>/env` and
+#    `/kaggle/input/datasets/<owner>/<slug>/env`), so search the whole tree.
+input_root = Path("/kaggle/input")
+found_env = False
+if input_root.is_dir():
+    try:
+        for env_path in sorted(input_root.rglob("*")):
+            if not env_path.is_file():
+                continue
+            if env_path.name == "env" or env_path.name == ".env" or env_path.name.endswith(".env"):
+                apply_env_file(env_path)
+                found_env = True
+    except OSError as exc:  # noqa: BLE001 - never fail the run on a mount listing
+        print("env search warning:", type(exc).__name__)
+    if not found_env:
+        seen = sorted(
+            str(p.relative_to(input_root))
+            for p in input_root.rglob("*")
+            if p.is_file()
+        )[:20]
+        print("no env file under", input_root, "- files seen:", seen)
 
 # 3) A local .env for a non-Kaggle run
 for candidate in (Path.cwd() / ".env", Path.cwd() / "module2" / ".env", WORK / ".env"):

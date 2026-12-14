@@ -7,7 +7,7 @@ This is the answer key with the evidence behind each number. Raw outputs are in
 | --- | --- | --- |
 | Q1. Tool calls with an Endpoint | 3 | **3** |
 | Q2. Images from a Job | 4 | **4** |
-| Q3. Cost per image | $0.0302 | **$0.03** |
+| Q3. Cost per image | $0.0302 reference / $0.0190 measured | **$0.03** |
 | Q4. PASS with the short brief | 2 / 3 | **2** |
 | Q5. Judge matches | 11 / 15 | **12** |
 | Q6. Reviews with one batch | 2 | **2** |
@@ -114,8 +114,8 @@ Why: the first call raises before `start_endpoint`, so it creates nothing. The
 agent corrects itself and sends four prompts. The Job loads Sana once and makes
 one image per prompt. `len(options)` is 4.
 
-The 210.0 s in the local run is the reference wall clock used for Q3. On a real
-T4 the notebook reports its own wall clock, which will be different.
+The course's reference wall clock is 210.0 s. In the completed Kaggle v3 run the
+Job took **132.3 s** for the same four images; both values are shown below.
 
 ---
 
@@ -138,15 +138,22 @@ q3_closest = min([0.003, 0.03, 0.10, 0.30],
 **The arithmetic:**
 
 ```text
+# Course reference (210 s)
 210 / 3600 = 0.058333... hours
 0.058333... * 2.07 = $0.12075
 0.12075 / 4 = $0.0301875
+
+# Measured Kaggle v3 Job (132.3 s)
+132.3 / 3600 = 0.036750 hours
+0.036750 * 2.07 = $0.07607
+0.07607 / 4 = $0.01902
 ```
 
 **Answer: $0.03.**
 
-Why: $0.0302 is closest to $0.03. The options are 0.003, 0.03, 0.10, 0.30; the
-difference to 0.03 is 0.0002, while 0.003 is an order of magnitude away.
+Why: $0.0302 (and the measured $0.0190) is closest to $0.03. The options are
+0.003, 0.03, 0.10, 0.30; $0.0190 sits between 0.003 and 0.03 but is much nearer
+to 0.03, and the reference arithmetic gives 0.0302.
 
 Note: Kaggle T4 is free, so the real cost of the Kaggle run is $0. The homework
 defines the cost with the course's H100 price, so the notebook reports both the

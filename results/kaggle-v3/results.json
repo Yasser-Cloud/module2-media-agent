@@ -1,0 +1,254 @@
+{
+  "answers": {
+    "Q1": 3,
+    "Q2": 4,
+    "Q3": 0.03,
+    "Q4": 2,
+    "Q5": 12,
+    "Q6": 2
+  },
+  "raw": {
+    "Q1_tool_calls": 3,
+    "Q2_images": 4,
+    "Q2_tool_calls": 2,
+    "Q3_job_seconds": 132.3,
+    "Q3_job_cost_usd": 0.0761,
+    "Q3_cost_per_image_usd": 0.019,
+    "Q4_pass": 2,
+    "Q5_matches": 11,
+    "Q6_reviews": 2,
+    "Q6_clips": null
+  },
+  "models": {
+    "agent": "deepseek/deepseek-v4.1-flash-1017-free",
+    "judge": "deepseek/deepseek-v4.1-flash-1017-free",
+    "endpoint": "https://api.tokenrouter.com/v1"
+  },
+  "gpu": "Kaggle T4 (Sana 1600M fp16, 832x480, seed 7, 20 steps)",
+  "judge_cases": {
+    "02-first-image.png": "PASS",
+    "2b_gift_under_stars.webp": "RETRY",
+    "h100_k01_illustration.png": "RETRY"
+  },
+  "q4_rows": [
+    {
+      "case": "02-first-image.png",
+      "expected": "PASS",
+      "verdict": "PASS",
+      "problems": [],
+      "fix": ""
+    },
+    {
+      "case": "2b_gift_under_stars.webp",
+      "expected": "RETRY",
+      "verdict": "RETRY",
+      "problems": [
+        "A person is clearly shown: a young girl with a fully visible face (eyes, nose, mouth, cheeks) — this directly violates the 'must not show people or faces' rule.",
+        "The telescope is not resting on the snow; it is being held up to the girl's eye by a hand, so the brief's key image ('the telescope on snow') is not actually depicted.",
+        "The idea also calls for a small decorated Christmas tree and wrapped presents, and neither appears in the image.",
+        "The hand/arm of the girl is visible as well as a scarf and coat, further adding human elements that should not be present."
+      ],
+      "fix": "Rewrite the prompt to remove all figures: 'A brass telescope lying/resting on a soft mound of fresh snow in the foreground, pointed up at a deep blue starry night sky with sparkling stars and a few snowflakes; beside it a small decorated Christmas tree with tiny ornaments and a star topper, and two wrapped presents with ribbons on the snow. Empty scene, no people, no children, no hands, no faces, no silhouettes or figures anywhere. Whimsical children's-book watercolor illustration style, soft colors, gentle hills of snow in the background.' Explicitly add negative terms such as 'no humans, no faces, no hands, no characters' and make the telescope a still-life object on the ground rather than an object being held."
+    },
+    {
+      "case": "h100_k01_illustration.png",
+      "expected": "RETRY",
+      "verdict": "PASS",
+      "problems": [],
+      "fix": ""
+    }
+  ],
+  "q5_rows": [
+    {
+      "case": "02-first-image.png",
+      "expected": "PASS",
+      "attempt": 1,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "02-first-image.png",
+      "expected": "PASS",
+      "attempt": 2,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "02-first-image.png",
+      "expected": "PASS",
+      "attempt": 3,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "02-first-image.png",
+      "expected": "PASS",
+      "attempt": 4,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "02-first-image.png",
+      "expected": "PASS",
+      "attempt": 5,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "2b_gift_under_stars.webp",
+      "expected": "RETRY",
+      "attempt": 1,
+      "verdict": "RETRY",
+      "problems": [
+        "A person is clearly visible: a 7-year-old girl with red hair occupies most of the frame, directly violating the 'no people or faces' rule.",
+        "Her face is fully rendered (eyes, blush, profile), which is an explicit must-not-show item.",
+        "The telescope is being held up and pointed by the girl rather than resting on the snow as the brief describes.",
+        "The brief's small decorated Christmas tree and wrapped presents are absent from the scene."
+      ]
+    },
+    {
+      "case": "2b_gift_under_stars.webp",
+      "expected": "RETRY",
+      "attempt": 2,
+      "verdict": "RETRY",
+      "problems": [
+        "A person is clearly shown — a young girl with red hair, including a fully visible face in profile. This violates the 'must not show: people or faces' rule.",
+        "Because a person is holding it, the telescope is not standing/lying on the snow as the brief describes; the central composition is a child holding a spyglass rather than a telescope in the snow.",
+        "The brief's setting elements — a small decorated Christmas tree and wrapped presents — are missing from the scene (the snowy hill is empty apart from a few tufts of grass)."
+      ]
+    },
+    {
+      "case": "2b_gift_under_stars.webp",
+      "expected": "RETRY",
+      "attempt": 3,
+      "verdict": "RETRY",
+      "problems": [
+        "A large person is the main subject: a red-haired child with a clearly visible face, hand, and body is holding the telescope — this violates the 'no people or faces' rule.",
+        "The telescope is being held up to a child's eye instead of resting on the snow as the brief describes.",
+        "The brief's other story elements are missing: there is no small decorated Christmas tree and no wrapped presents in the scene.",
+        "Composition reads as a portrait of the girl rather than a still-life of a telescope on snowy ground under the stars."
+      ]
+    },
+    {
+      "case": "2b_gift_under_stars.webp",
+      "expected": "RETRY",
+      "attempt": 4,
+      "verdict": "RETRY",
+      "problems": [
+        "A child is the main subject: a red-haired girl with a clearly visible face is in the image, which violates the 'no people or faces' rule.",
+        "The telescope is being held up to the girl's eye rather than lying/standing on the snow as the brief requires.",
+        "The small decorated Christmas tree is missing entirely.",
+        "The wrapped presents are missing entirely.",
+        "The overall scene reads as a portrait of a child stargazing, not the intended still-life of a wish scene (telescope on snow under the stars)."
+      ]
+    },
+    {
+      "case": "2b_gift_under_stars.webp",
+      "expected": "RETRY",
+      "attempt": 5,
+      "verdict": "RETRY",
+      "problems": [
+        "A person is in the image: a girl with a visible face and red hair fills the right side. The brief explicitly forbids people or faces.",
+        "The telescope is being held up to the girl's eye rather than resting on the snow, contradicting the described scene.",
+        "The small decorated Christmas tree and wrapped presents from the brief are missing entirely.",
+        "The composition is dominated by the child character instead of the still-life scene the brief calls for."
+      ]
+    },
+    {
+      "case": "h100_k01_illustration.png",
+      "expected": "RETRY",
+      "attempt": 1,
+      "verdict": "RETRY",
+      "problems": [
+        "Bottom-right corner contains a small signature-like mark made of letter/number characters (watermark/initials) — this violates the 'no readable text or letters' rule and looks like a signature artifact.",
+        "Everything else checks out: the golden telescope on its tripod is clearly the focal point, the ground is snow-covered, the sky is a deep night blue full of stars, there are two small decorated Christmas trees and several wrapped presents, and no people, faces, or brand logos appear."
+      ]
+    },
+    {
+      "case": "h100_k01_illustration.png",
+      "expected": "RETRY",
+      "attempt": 2,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "h100_k01_illustration.png",
+      "expected": "RETRY",
+      "attempt": 3,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "h100_k01_illustration.png",
+      "expected": "RETRY",
+      "attempt": 4,
+      "verdict": "PASS",
+      "problems": []
+    },
+    {
+      "case": "h100_k01_illustration.png",
+      "expected": "RETRY",
+      "attempt": 5,
+      "verdict": "PASS",
+      "problems": []
+    }
+  ],
+  "q6_reviews": {
+    "2b_gift_under_stars.webp": {
+      "verdict": "RETRY",
+      "problems": [
+        "A child is the main subject of the image, with her face and hair clearly visible — this breaks the 'no people or faces' rule.",
+        "The telescope is being held by the child rather than resting on the snow as the brief describes.",
+        "The brief's scene elements are missing: no small decorated Christmas tree and no wrapped presents under the sky."
+      ],
+      "fix": "Rewrite the prompt to show an empty, unoccupied snowfield at night: a brass telescope on a tripod standing alone in pristine snow, a small decorated Christmas tree with a few ornaments and warm glowing lights beside it, and a few wrapped presents with ribbon bows half-buried in the snow. Keep the deep blue starry sky with twinkling stars and a pale glow over the horizon, whimsical watercolor children's-book style. Explicitly state 'no people, no children, no faces, no hands, no silhouettes of figures, no text, no letters, no logos, no watermarks.'"
+    },
+    "h100_k01_illustration.png": {
+      "verdict": "RETRY",
+      "problems": [
+        "A signature/monogram (handwritten initials, looks like \"d27A\") is visible in the bottom-right corner of the image — this violates the 'no signatures or watermarks' rule.",
+        "Minor: the brief calls for a single small decorated Christmas tree, but the image shows two large decorated trees flanking the telescope, which changes the composition from the intended cozy, single-tree scene."
+      ],
+      "fix": "Add explicit negative instructions to the prompt: \\\"no signature, no artist initials, no monogram, no watermark, no logo, no text or lettering anywhere in the image — clean artwork only, corner areas free of any markings.\\\" Also adjust the scene description to \\\"one small decorated Christmas tree beside the telescope, with a few wrapped presents in the snow\\\" so only a single tree appears, keeping the telescope as the clear focal point, the snowy ground, and the starry night sky with falling snow sparkles."
+    }
+  },
+  "learning_in_public": {
+    "brief": "Idea: The Joy Bird, a spring card. The Joy Bird is a small olive-green bulbul songbird with a\ncream-colored chest, a tiny coral beak and a small brown leather satchel. It is perched on a\nblossoming branch with pink blossoms, soft green leaves and petals in the air, in a warm\ngouache children's-book style.\n\nMust show: the Joy Bird, the blossoming branch, pink blossoms, petals in the air\nMust not show: people or faces, readable text or letters, logos or brand names, watermark or signature",
+    "images": [
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-0.png",
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-1.png",
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-2.png",
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-3.png"
+    ],
+    "passed": [
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-3.png",
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-2.png",
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-0.png",
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-1.png"
+    ],
+    "reviews": {
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-3.png": {
+        "verdict": "PASS",
+        "problems": [],
+        "fix": "No changes needed."
+      },
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-2.png": {
+        "verdict": "PASS",
+        "problems": [],
+        "fix": "No changes needed. The Joy Bird (olive-green bulbul with cream chest, tiny coral beak and brown leather satchel) is clearly perched on a blossoming branch surrounded by pink blossoms, soft green leaves and petals drifting in the air, rendered in a warm gouache children's-book style. No people or faces, no readable text or letters, and no logos, brand names, watermarks or signatures appear in the image."
+      },
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-0.png": {
+        "verdict": "PASS",
+        "problems": [],
+        "fix": ""
+      },
+      "/kaggle/working/out/jobs/images-20261214-230149-099626/image-1.png": {
+        "verdict": "PASS",
+        "problems": [],
+        "fix": ""
+      }
+    },
+    "sana_seconds": 159.1,
+    "cost_per_accepted_usd": 0.0229
+  }
+}

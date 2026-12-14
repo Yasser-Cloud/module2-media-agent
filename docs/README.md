@@ -21,13 +21,15 @@ answers are what they are, and how to run it again.
 | --- | --- | --- |
 | Q1 — tool calls with an Endpoint | 3 | **3** |
 | Q2 — images from a Job | 4 | **4** |
-| Q3 — cost per image | $0.0302 | **$0.03** |
+| Q3 — cost per image | $0.0302 reference; **$0.0190** measured on the T4 Job | **$0.03** |
 | Q4 — PASS with the short brief | 2 of 3 | **2** |
 | Q5 — judge matches in 15 calls | 11 of 15 | **12** (closest) |
 | Q6 — reviews with one batch | 2 | **2** |
 
 The six answers are also written to `results/local-answers.json` and
-`results/q5-15.json`, with the judge's problems and fixes for every call.
+`results/q5-15.json`, with the judge's problems and fixes for every call. The
+completed Kaggle T4 run is in `results/kaggle-v3/` (run time ~12.5 minutes;
+Q2 Job 132.3 s; Joy Bird 4/4 PASS).
 
 ## Reading order
 
