@@ -30,6 +30,19 @@ agent's own render prompts for the same idea — the 2.3 notebook asks it to wri
 prompts for one idea. Q4–Q6 stay on the 2.4 notebook's Emma brief and fixtures, because those
 questions say to go back to 2.4 and change only its "Must not show" line.
 
+## Documentation
+
+The `docs/` folder explains the run from the inside:
+
+| File | Language | What it covers |
+| --- | --- | --- |
+| [`docs/01-EXPLAINER.ar.md`](docs/01-EXPLAINER.ar.md) | العربية | شرح كامل: الفكرة، المكونات، كل سؤال، والدروس |
+| [`docs/02-ARCHITECTURE.md`](docs/02-ARCHITECTURE.md) | English | The five layers, sequence diagrams, data model, code map |
+| [`docs/03-HOMEWORK-WALKTHROUGH.md`](docs/03-HOMEWORK-WALKTHROUGH.md) | English | Q1–Q6 with the exact code path and the answer for each |
+| [`docs/04-JUDGE-NOTES.md`](docs/04-JUDGE-NOTES.md) | English | The judge experiments, the signature blind spot, brief design |
+| [`docs/05-KAGGLE-RUNBOOK.md`](docs/05-KAGGLE-RUNBOOK.md) | English | Reproduce on a free T4: secrets, dataset, pitfalls, outputs |
+| [`docs/06-GLM-NOTES.md`](docs/06-GLM-NOTES.md) | English | What happened when we tried the GLM free route |
+
 ## Answers
 
 | Question | This run | Answer |
