@@ -45,8 +45,10 @@ The notebook reads them through `UserSecretsClient` and never prints the value.
 2. Put the same `KEY=value` lines in it.
 3. Attach the dataset to the notebook.
 
-The notebook scans `/kaggle/input/*/env` and applies it with
-`os.environ.setdefault`, so a Kaggle Secret wins if both exist.
+The notebook searches the whole `/kaggle/input` tree for a file named `env`
+(or `.env`) and applies it with `os.environ.setdefault`, so a Kaggle Secret wins
+if both exist. The recursive search covers both mount layouts that Kaggle has
+used: `/kaggle/input/<slug>/env` and `/kaggle/input/datasets/<owner>/<slug>/env`.
 
 ### Option C — local `.env` (non-Kaggle only)
 
@@ -196,6 +198,30 @@ If it stays queued for hours:
 - Check **Settings → Accelerator** is T4 x1, not "None".
 - Check the weekly GPU quota (Kaggle shows it on the account page).
 - Try a different time; the queue is usually worse in the evening UTC.
+
+### `No LLM key` although the dataset is attached
+
+Seen on kernel version 2: the metadata had `dataset_sources`, the private dataset
+contained `env`, but the old scan (`/kaggle/input/*/env`) found nothing and the
+run stopped at cell 3, before Sana was installed. Checks, in order:
+
+- Look for `no env file under /kaggle/input - files seen: [...]` in the log. The
+  notebook now searches the whole tree recursively and lists what it saw.
+- Re-attach the dataset in the web UI (**Add-ons → Datasets**) and save once.
+  A push done only through the API can keep `dataset_sources` in the metadata
+  while the runtime mount is stale.
+- Or add `LLM_API_KEY` in **Add-ons → Secrets**. Kaggle has no API for creating
+  secrets, so this step is always manual.
+- Do not paste the key into a cell to "fix" it. The kernel is private, but
+  outputs and version history are easy to share by accident.
+
+A healthy log looks like:
+
+```text
+settings from: /kaggle/input/media-agent-private/env
+LLM endpoint: https://api.tokenrouter.com/v1
+agent model: deepseek/deepseek-v4.1-flash-1017-free
+```
 
 ### `CUDA out of memory`
 
