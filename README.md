@@ -68,6 +68,11 @@ branch in warm gouache. The brief forbids people, faces, text, logos, watermarks
 signatures. Four options were generated, reviewed, and retried once if none passed. The
 accepted keyframe and the judge's notes are in the Kaggle notebook outputs.
 
+The judge also reviewed the spring illustration from Homework 1 (`assets/joybird-spring-illustration.png`).
+It passed **3/3**, but it noticed the little brown satchel was missing. The brief's "Must show"
+named the bird, the branch, the blossoms and the petals — not the satchel. A judge only checks
+what the brief names, and a false PASS is how a bad keyframe reaches the expensive video step.
+
 ## Files
 
 | File | What it is |
