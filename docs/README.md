@@ -11,6 +11,9 @@ answers are what they are, and how to run it again.
 | [`04-JUDGE-NOTES.md`](04-JUDGE-NOTES.md) | English | The judge experiments, the signature blind spot, brief design |
 | [`05-KAGGLE-RUNBOOK.md`](05-KAGGLE-RUNBOOK.md) | English | Reproduce on a free T4: secrets, dataset, pitfalls, outputs |
 | [`06-GLM-NOTES.md`](06-GLM-NOTES.md) | English | What happened when we tried the GLM free route |
+| [`07-INTERVIEW.ar.md`](07-INTERVIEW.ar.md) | العربية | فصل الإنترفيو: pitch، architecture، أسئلة وأجوبة، STAR stories |
+| [`08-MODULE1-VS-MODULE2.ar.md`](08-MODULE1-VS-MODULE2.ar.md) | العربية | إيه اللي اتعلمناه في Module 1، وإيه الجديد في Module 2 |
+| `Module-2-Media-Agent-AR.pdf` | العربية | نسخة PDF من الشرح + الإنترفيو + المقارنة (لو موجودة) |
 
 ## The short version
 

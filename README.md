@@ -42,6 +42,9 @@ The `docs/` folder explains the run from the inside:
 | [`docs/04-JUDGE-NOTES.md`](docs/04-JUDGE-NOTES.md) | English | The judge experiments, the signature blind spot, brief design |
 | [`docs/05-KAGGLE-RUNBOOK.md`](docs/05-KAGGLE-RUNBOOK.md) | English | Reproduce on a free T4: secrets, dataset, pitfalls, outputs |
 | [`docs/06-GLM-NOTES.md`](docs/06-GLM-NOTES.md) | English | What happened when we tried the GLM free route |
+| [`docs/07-INTERVIEW.ar.md`](docs/07-INTERVIEW.ar.md) | العربية | فصل الإنترفيو: pitch، architecture، أسئلة وأجوبة، STAR stories |
+| [`docs/08-MODULE1-VS-MODULE2.ar.md`](docs/08-MODULE1-VS-MODULE2.ar.md) | العربية | إيه اللي اتعلمناه في Module 1، وإيه الجديد في Module 2 |
+| [`docs/Module-2-Media-Agent-AR.pdf`](docs/Module-2-Media-Agent-AR.pdf) | العربية | نسخة PDF من الشرح + الإنترفيو + المقارنة |
 
 ## Answers
 
